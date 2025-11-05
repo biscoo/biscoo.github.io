@@ -5,40 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Beshoy's Python Journey</title>
   <style>
-    body { font-family: 'Segoe UI', sans-serif; background:#fafafa; color:#222; margin:40px auto; max-width:800px; line-height:1.6; }
-    h1, h2 { color:#0066cc; }
-    a { color:#0066cc; text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .project { margin-bottom:1em; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fafafa;
+      color: #222;
+      margin: 40px auto;
+      max-width: 900px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #0066cc;
+    }
+    a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .repo {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    .repo a {
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #666;
+    }
   </style>
 </head>
 <body>
   <h1>🐍 Beshoy's Python Learning Journey</h1>
   <p>
-    Hi, I'm <strong>Beshoy</strong> — transitioning from a <strong>SATCOM engineering</strong> background into software development.
-    This site documents my progress through the <strong>100 Days of Code Bootcamp</strong>.
+    Hi, I'm <strong>Beshoy</strong> — transitioning from a <strong>SATCOM engineering</strong> background into
+    software development. I'm currently on <strong>Day 15 / 100</strong> of the
+    <em>100 Days of Code Bootcamp</em>, learning Python fundamentals and automation.
   </p>
 
-  <h2>📘 Current Progress</h2>
-  <p>✅ Day 15 / 100 — building small Python projects and learning the fundamentals.</p>
+  <h2>🌟 GitHub Projects</h2>
+  <div id="repos">Loading repositories...</div>
 
-  <h2>🌟 Mini Projects (Days 1–15)</h2>
+  <h2>🧠 Learning Focus</h2>
   <ul>
-    <li>🧮 Simple Calculator — arithmetic and input handling</li>
-    <li>🎲 Dice Roller — randomness and loops</li>
-    <li>📅 Age Calculator — date handling and type conversion</li>
-    <li>✏️ Password Generator — string operations and randomness</li>
-    <li>📑 Word Counter — file I/O and loops</li>
-  </ul>
-
-  <h2>🧰 Tools & Skills</h2>
-  <p>Python, Git, VS Code, basic CLI, problem solving</p>
-
-  <h2>📈 Next Steps</h2>
-  <ul>
-    <li>Learn data structures (lists, dicts, sets)</li>
-    <li>Build my first text-based game</li>
-    <li>Start learning Flask for web development</li>
+    <li>Python fundamentals: loops, functions, data structures</li>
+    <li>Automation and scripting</li>
+    <li>Web development (Flask, coming soon)</li>
   </ul>
 
   <h2>📫 Connect</h2>
@@ -48,6 +62,39 @@
     <a href="mailto:your.email@example.com">Email</a>
   </p>
 
-  <p><em>“Small daily progress is the secret to long-term success.”</em></p>
+  <footer>
+    <p>© 2025 Beshoy — Updated automatically from GitHub</p>
+  </footer>
+
+  <script>
+    async function loadRepos() {
+      const username = "biscoo";
+      const repoContainer = document.getElementById("repos");
+      try {
+        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated`);
+        const repos = await response.json();
+
+        if (repos.message) {
+          repoContainer.innerHTML = "<p>⚠️ Unable to load repositories. Please try again later.</p>";
+          return;
+        }
+
+        let html = "";
+        repos.forEach(repo => {
+          html += `
+            <div class="repo">
+              <a href="${repo.html_url}" target="_blank">${repo.name}</a>
+              <p>${repo.description || "No description provided."}</p>
+              <small>⭐ ${repo.stargazers_count} | Updated: ${new Date(repo.updated_at).toLocaleDateString()}</small>
+            </div>
+          `;
+        });
+        repoContainer.innerHTML = html;
+      } catch (error) {
+        repoContainer.innerHTML = "<p>❌ Error loading repos.</p>";
+      }
+    }
+    loadRepos();
+  </script>
 </body>
 </html>
